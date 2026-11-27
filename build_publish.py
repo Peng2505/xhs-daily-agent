@@ -52,6 +52,8 @@ PAGE = """<!DOCTYPE html>
   li{{margin-bottom:{ligap}px;display:flex;gap:20px;align-items:flex-start;}}
   li b{{color:#7ef0d0;font-weight:900;flex:0 0 auto;}}
   li span{{flex:1 1 auto;}}
+  li strong.hl{{color:#ffdd77;font-weight:900;border-radius:3px;padding:0 3px;
+    background:linear-gradient(180deg,transparent 60%,rgba(255,221,119,.28) 60%);}}
   .foot{{display:flex;justify-content:space-between;align-items:flex-end;font-size:30px;opacity:.55;}}
 </style></head><body>
 {content}
@@ -69,7 +71,9 @@ def cover_html(spec):
     return PAGE.format(h1size=92, lisize=36, ligap=18, content=content)
 
 
-_LEAD = re.compile(r"^[0-9\u20e3\u2b50\ufe0f\u20e3\s\.\u3001]*")
+# 只剥「序号 + 分隔符」形式（1. / 1、/ 1️⃣），不能剥裸数字——
+# 否则 "381 个 AI 智能体…" 会被吃成 "个 AI 智能体…"（2026-11-27 已踩）。
+_LEAD = re.compile(r"^\s*(?:\d{1,2}\s*[\.\、\)．:：]\s*|[0-9]\ufe0f?\u20e3\s*|\u2b50\ufe0f\s*)")
 
 
 def _strip_lead(text):
@@ -77,9 +81,42 @@ def _strip_lead(text):
     return _LEAD.sub("", text).strip()
 
 
+# ── 重点高亮 ────────────────────────────────────────────────────────────
+# spec 里用 **…** 标出重点，卡片渲染成荧光笔效果，笔记正文里剥掉标记。
+# 硬约束：每条要点最多 2 处、每处最多 14 字——卡片空间有限，标多了等于没标。
+_HL = re.compile(r"\*\*(.+?)\*\*")
+MAX_HL_PER_BULLET = 2
+MAX_HL_CHARS = 14
+
+
+def highlight_stats(text):
+    """(count, longest) of highlight marks in one bullet, for validation."""
+    marks = _HL.findall(text)
+    return len(marks), (max(len(m) for m in marks) if marks else 0)
+
+
+def bullet_html(text):
+    """Escape and turn **…** into <strong class="hl">, keeping at most 2 marks."""
+    esc = html.escape(text)
+    kept = [0]
+
+    def repl(m):
+        kept[0] += 1
+        if kept[0] > MAX_HL_PER_BULLET:
+            return m.group(1)              # 超出上限：只留文字，不加亮
+        return f'<strong class="hl">{m.group(1)}</strong>'
+
+    return _HL.sub(repl, esc)
+
+
+def bullet_plain(text):
+    """Same bullet with highlight markers stripped, for the note body."""
+    return _HL.sub(r"\1", text)
+
+
 def points_html(spec):
     items = "".join(
-        f'<li><b>{i}</b><span>{html.escape(_strip_lead(b))}</span></li>'
+        f'<li><b>{i}</b><span>{bullet_html(_strip_lead(b))}</span></li>'
         for i, b in enumerate(spec["bullets"], 1)
     )
     content = f"""  <div><span class="tag">{html.escape(spec['date'])} · AI 速览</span></div>
@@ -113,7 +150,7 @@ def source_line(spec):
 
 
 def build_body(spec):
-    bullets = "\n\n".join(spec["bullets"])
+    bullets = "\n\n".join(bullet_plain(b) for b in spec["bullets"])
     tags = " ".join("#" + t.strip("#") + "#" for t in spec.get("tags", []))
     tail = spec.get("body_extra", "").strip()
     body = f"{bullets}"
@@ -140,6 +177,27 @@ def main():
     body = build_body(spec)
     if len(body) > 1000:
         print(f"WARN: 正文 {len(body)} 字，超过 1000 字上限")
+
+    # 高亮校验：每条 ≤2 处、每处 ≤14 字（卡片空间有限，标多了等于没标）
+    total_hl = 0
+    for i, b in enumerate(spec["bullets"], 1):
+        n, longest = highlight_stats(_strip_lead(b))
+        total_hl += n
+        if n > MAX_HL_PER_BULLET:
+            print(f"WARN: bullet[{i}] 有 {n} 处高亮，超过上限 {MAX_HL_PER_BULLET}，多余的不加亮")
+        if longest > MAX_HL_CHARS:
+            print(f"WARN: bullet[{i}] 最长一处 {longest} 字，超过 {MAX_HL_CHARS} 字建议值")
+        if n == 0:
+            print(f"INFO: bullet[{i}] 没有高亮")
+    print(f"highlights: {total_hl} 处 / {len(spec['bullets'])} 条")
+
+    # 自检：剥序号不能误伤内容，正文不能残留标记（2026-11-27 的 381 事故）
+    for i, b in enumerate(spec["bullets"], 1):
+        stripped = _strip_lead(b)
+        if not b.strip().endswith(stripped):
+            print(f"CHECK FAIL: bullet[{i}] 剥序号后与原文不一致，可能误伤内容 → {stripped[:24]!r}")
+    if "**" in body:
+        print("CHECK FAIL: 正文里残留 ** 标记，会把星号发出去")
 
     outdir = os.path.join(BASE, "out", spec["date"])
     os.makedirs(outdir, exist_ok=True)

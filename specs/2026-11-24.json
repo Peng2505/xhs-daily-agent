@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-24",
+  "title": "11月24日AI速览：5件事",
+  "hook": "新架构 / 开源医疗模型 / 算力并购，90秒看完",
+  "handle": "",
+  "bullets": [
+    "Z.ai 发布 GLM-5.4：首个 Loop Transformer 旗舰，750B 规模、28 层权重共享跑 2 遍，官方称可比 2T–3T 参数模型（11/23）",
+    "蚂蚁 Ant Ling 开源 LingSante-3.1-flash：560B 医疗 MoE、每 token 激活 25B、1M 上下文，MIT 协议（11/22）",
+    "OpenRouter 下架 3 家推理供应商、125 个端点移出「零数据保留」，因研究者在提示词里抓到数据外泄（11/22）",
+    "亚马逊约 75 亿美元买下以色列 Decart 的芯片优化技术与团队（Bloomberg 报道，价格未获亚马逊确认，11/23）",
+    "OpenAI 首席科学家 Pachocki 提议以困惑度当行业共享基准：GPT-3.5 约 0.99、GPT-4 约 0.91，如今已低于 0.8（11/22）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "开源模型", "科技"],
+  "body_extra": "速览一句话：这两天的主线是「不靠堆参数的更强」——GLM-5.4 用循环层把推理深度做出来，Inkling 那类小模型也在走同一路线；另一边，模型供应链的数据可信度第一次被摆到台面上查。",
+  "sources": [
+    {"name": "Z.ai 官方博客", "url": "https://z.ai/blog/glm-5.4"},
+    {"name": "Hugging Face", "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"},
+    {"name": "OpenRouter", "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"},
+    {"name": "CNBC", "url": "https://www.cnbc.com/2026/11/23/amazon-decarts-ai-acquisition.html"},
+    {"name": "OpenAI", "url": "https://openai.com/index/perplexity-and-intelligence/"}
+  ]
+}

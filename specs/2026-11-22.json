@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "title": "11月22日AI速览：5件事",
+  "hook": "大模型 / 端侧 / 资本，90秒看完",
+  "handle": "",
+  "bullets": [
+    "腾讯混元11月21日凌晨首场Reddit AMA：下一代Hy将显著扩容，正考虑24B–31B稠密模型，Hy4-mini已进路线图（11/21）",
+    "谷歌Gemini 4 Neon上线：100万token上下文，API每百万输入3美元/输出15美元，单任务成本比Carbon低32%（11/19）",
+    "南水北调「天河」大模型升级至V2：接入27颗遥感卫星、237部气象雷达，防汛形势分析由小时级压到分钟级（11/21）",
+    "微软Edge把内置小模型换成2.3B的Aion Instruct，权重已上Hugging Face开放，同步开测Prompt API（11/19）",
+    "Anthropic上市次日跌8.5%收88.91美元，距83美元发行价只剩约7%，纳指当日跌超5%（11/20）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "AI工具", "科技"],
+  "body_extra": "速览一句话：模型在往两端走——一头扩容冲智能上限，一头压缩到浏览器里跑。",
+  "sources": [
+    {"name": "新浪财经/界面新闻", "url": "https://finance.sina.com.cn/tech/roll/2026-11-21/doc-iniznhsh6798925.shtml"},
+    {"name": "网易智能", "url": "https://www.163.com/tech/article/LC39M84G00097U7T.html"},
+    {"name": "广州日报大洋网/央视新闻", "url": "https://news.dayoo.com/society/202611/21/140000_55026087.htm"},
+    {"name": "Microsoft Edge Blog", "url": "https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/"},
+    {"name": "New York Post", "url": "https://nypost.com/2026/11/20/business/anthropic-stock-plunges-nearly-10-erasing-most-of-its-gains-since-historic-ipo/"}
+  ]
+}

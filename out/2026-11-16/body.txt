@@ -1,0 +1,17 @@
+标题（14字）: 11月16日AI速览：5件事
+
+阿里 Qwen4-Max 正式上线：2.4 万亿参数稀疏 MoE，原生视觉 + 100 万 Token 上下文，单任务平均成本降 58%（11/16）
+
+华为云上线开源盘古 openPangu-2.1-Pro：10 万余条专项数据强化 Agent，主攻鸿蒙 ArkTS 编码与昇腾算子生成（11/15）
+
+DeepSeek 开放「全家桶」API：搜索、OCR、语音识别与合成全部独立计费，语音识别 0.39 元/小时（11/14）
+
+谷歌第八代 TPU 再添两款（机密推理 / 长上下文），今年共四种配置，并首次向外部客户整柜销售（11/16）
+
+ACE Music v1 首登 Artificial Analysis 音乐榜即压过 Suno v6：1160 分领先 16 分，团队研发仅一年多（11/16）
+
+主线：国产模型今天连发三枪——阿里把旗舰堆到 2.4 万亿参数，华为把盘古开源上云，DeepSeek 把自家 App 的能力全拆成 API；算力那头，谷歌开始整柜卖 TPU。
+
+来源：IT之家 https://www.ithome.com/1/027/512.htm / IT之家 https://www.ithome.com/1/027/450.htm / 量子位 https://www.qbitai.com/2026/11/510003.html / 量子位 https://www.qbitai.com/2026/11/510349.html / 量子位 https://www.qbitai.com/2026/11/510333.html
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-18",
+  "title": "11月17日AI速览：5件事",
+  "hook": "模型 / 开源 / 应用，90秒看完",
+  "handle": "",
+  "bullets": [
+    "OpenAI发布GPT-6.2 Astra与Sol：智能体评测ALE比上代高5.2分，单任务成本不到三分之一（11/17）",
+    "阿里发布Qwen4-Max：总参数2.4T仅激活71B，百万上下文，单任务成本降58%（11/16）",
+    "微软Ignite 2026：医患转录全面换用自研MAI-Transcribe-2，多语言错误率降约50%（11/17）",
+    "中关村两院开源材料科研智能体MatOS：3135个数据集、104条工作流，MatTools成功率97.96%（11/17）",
+    "arXiv新论文：8代智能体接力传递笔记，学习效果只相当于单个智能体跑4轮，损耗可分解（11/17）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "AI工具", "科技"],
+  "body_extra": "",
+  "sources": [
+    {"name": "OpenAI", "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"},
+    {"name": "量子位", "url": "https://www.qbitai.com/2026/11/510486.html"},
+    {"name": "IT之家", "url": "https://www.ithome.com/1/028/590.htm"},
+    {"name": "量子位", "url": "https://www.qbitai.com/2026/11/510652.html"},
+    {"name": "arXiv", "url": "https://arxiv.org/abs/2611.18642"}
+  ]
+}

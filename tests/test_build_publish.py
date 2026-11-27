@@ -1,0 +1,113 @@
+"""Regression tests for build_publish.py.
+
+重点守住 2026-11-27 事故：以数字开头的要点（"381 个 AI 智能体…"）被剥序号逻辑
+吃掉了首字，卡片上渲染成 "个 AI 智能体…"。
+
+跑法：
+    cd "D:/Hermes Project/xhs-daily" && python -m unittest discover -s tests -v
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import build_publish as bp  # noqa: E402
+
+
+class TestStripLead(unittest.TestCase):
+    def test_keeps_bare_numbers(self):
+        """裸数字开头不能被当序号吃掉（11-27 事故）。"""
+        for raw in [
+            "381 个 AI 智能体直播攻关 P vs NP",
+            "2026 年发布的新模型",
+            "5 倍提速，4.2 倍更快",
+            "480B 视频模型登顶",
+        ]:
+            self.assertEqual(bp._strip_lead(raw), raw, f"被误剥: {raw}")
+
+    def test_removes_numbering(self):
+        cases = {
+            "1. 内容A": "内容A",
+            "1、内容B": "内容B",
+            "1️⃣ 内容C": "内容C",
+            "1) 内容D": "内容D",
+            "12. 内容E": "内容E",
+        }
+        for raw, want in cases.items():
+            self.assertEqual(bp._strip_lead(raw), want, f"未剥净: {raw}")
+
+    def test_strip_never_eats_middle(self):
+        """剥序号只能动开头，后面必须原样保留。"""
+        raw = "3 个团队 381 个 agent"
+        out = bp._strip_lead(raw)
+        self.assertEqual(out, raw)
+        self.assertTrue(raw.endswith(out))
+
+
+class TestHighlight(unittest.TestCase):
+    def test_plain_removes_marks(self):
+        raw = "吐字最高快 **4.2 倍**，零额外显存"
+        self.assertEqual(bp.bullet_plain(raw), "吐字最高快 4.2 倍，零额外显存")
+
+    def test_html_renders_marks(self):
+        raw = "登顶，价格是**十分之一**"
+        out = bp.bullet_html(raw)
+        self.assertIn('<strong class="hl">十分之一</strong>', out)
+        self.assertNotIn("**", out)
+
+    def test_html_caps_at_two_marks(self):
+        """第 3 处起不加亮（但文字保留）。"""
+        raw = "**A** 和 **B** 和 **C**"
+        out = bp.bullet_html(raw)
+        self.assertEqual(out.count('class="hl"'), bp.MAX_HL_PER_BULLET)
+        self.assertIn(" C", out)
+        self.assertNotIn("**", out)
+
+    def test_html_escapes_tags(self):
+        raw = "模型 <script> 与 **4.2 倍**"
+        out = bp.bullet_html(raw)
+        self.assertNotIn("<script>", out)
+        self.assertIn("&lt;script&gt;", out)
+
+    def test_stats(self):
+        n, longest = bp.highlight_stats("**A** 中间 **BCDE** 结尾")
+        self.assertEqual(n, 2)
+        self.assertEqual(longest, 4)
+
+    def test_stats_empty(self):
+        self.assertEqual(bp.highlight_stats("没有高亮"), (0, 0))
+
+
+class TestBody(unittest.TestCase):
+    def _spec(self, bullets):
+        return {
+            "date": "2099-01-01",
+            "title": "测试标题",
+            "hook": "",
+            "bullets": bullets,
+            "tags": ["AI日报"],
+            "sources": [{"name": "x", "url": "https://example.com"}],
+        }
+
+    def test_body_has_no_marks(self):
+        spec = self._spec(["要点一 **4.2 倍**", "要点二", "要点三", "要点四", "要点五"])
+        body = bp.build_body(spec)
+        self.assertNotIn("**", body)
+        self.assertIn("要点一 4.2 倍", body)
+
+    def test_body_keeps_leading_numbers(self):
+        spec = self._spec(["381 个 agent 协作", "b", "c", "d", "e"])
+        body = bp.build_body(spec)
+        self.assertIn("381 个 agent 协作", body)
+
+    def test_points_html_has_highlight_and_number(self):
+        spec = self._spec(["381 个 agent，**2400 条引理**", "b", "c", "d", "e"])
+        out = bp.points_html(spec)
+        self.assertIn("381 个 agent", out)
+        self.assertIn('<strong class="hl">2400 条引理</strong>', out)
+        self.assertNotIn("**", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

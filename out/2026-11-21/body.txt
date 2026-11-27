@@ -1,0 +1,17 @@
+标题（10字）: 11月20日AI速览
+
+Thinking Machines开源Inkling 2 Mini：激活3.4B、约20GB，MacBook离线就能跑（11/20）
+
+数学家Alpöge称与Claude证出黎曼猜想：先放14份Lean代码，转文档超25万页（11/20）
+
+OpenAI发MedChemBench药物化学基准：99题、761个分子，GPT-6.2 Astra得84.5%（11/20）
+
+Suno推出视频工具Visuals：底层用MiniMax开源视频模型H3改造，15秒片段带口型同步（11/20）
+
+范式首发基模Phai-A1/M1：单张3090可跑，全链路昇腾训练，近期开放权重（11/18）
+
+一句话：这天的主题是「小而能用」和「AI真去解硬题」——Inkling 2 Mini把能力塞进笔记本，Claude陪着数学家冲向百年难题，剩下三家把模型往具体行业里推。
+
+来源：Thinking Machines Lab https://thinkingmachines.ai/news/inkling-2-mini/ / 量子位 https://www.qbitai.com/2026/11/511727.html / OpenAI https://openai.com/index/introducing-medchembench/ / 量子位/MiniMax https://www.qbitai.com/2026/11/511722.html / 量子位/范式 https://www.qbitai.com/2026/11/511071.html
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

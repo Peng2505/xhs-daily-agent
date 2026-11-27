@@ -1,0 +1,17 @@
+标题（14字）: 11月23日AI速览：5件事
+
+Anthropic 数学家 Levent Alpöge 称与 Claude 合作证明黎曼猜想：4 页说明 + 14 个 Lean 分卷，展开超 25 万页，兼称覆盖广义情形（11/21）
+
+同一人又撞千禧难题：与 NYU 的 Tristan Buckmaster 发 79 页论文，称三维无外力流体有限时间爆破；陶哲轩称策略已清楚、数值证书未公开（11/22）
+
+GPT-6.2 Astra 真机测评：XDOF Ember-0 上 16 项操作任务成功率 19.6%→41.2%，首次通关「打结」和「展开 T 恤」，夹面包 10%→90%（11/21）
+
+Thinking Machines 开源 Inkling 2 Mini：26.4B 总参数、3.4B 激活，循环 Transformer 把中间层跑 3 遍，约 20GB 权重笔记本本地可跑（11/20）
+
+腾讯元宝 × 伦敦国王学院发 GroupAssistBench：50 个真实群聊 8 万条消息、2395 道题；记忆召回涨了，服务得分反而掉（11/21）
+
+速览一句话：这个周末最响的是数学——AI 参与的证明主张接连放出，但都在等独立核验；另一边，小模型和 Agent 的基础设施继续往「本地能跑、成本更低」走。
+
+来源：量子位 https://www.qbitai.com/2026/11/511727.html / 量子位 https://www.qbitai.com/2026/11/511870.html / 量子位 https://www.qbitai.com/2026/11/511779.html / Thinking Machines Lab https://thinkingmachines.ai/news/inkling-2-mini/ / 量子位 https://www.qbitai.com/2026/11/511841.html
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

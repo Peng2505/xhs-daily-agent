@@ -1,0 +1,17 @@
+标题（14字）: 11月18日AI速览：5件事
+
+谷歌发布Gemini 4 Neon：百万上下文，输入$3/输出$15每百万token，智能指数61分排第3（11/18）
+
+PixVerse V6-max上线阿里云百炼：文生/图生视频均支持15秒有声、360P–1080P（11/18）
+
+Genesis AI获5亿美元A轮、投后估值35亿美元，英伟达AMD首次联手投具身智能（11/18）
+
+InclusionMed上线：29家机构共建医疗AI评测图谱，首期11家厂商22个模型、1034项任务（11/18）
+
+arXiv新基准ForecastGym：150个预测题冻结证据回放，结算后重跑同一查询92%直接泄底（11/17）
+
+一句话：这一天没有更大的模型，但把「怎么衡量AI」往前推了一步——模型的性价比、医疗评测、预测智能体的证据链，都在被量化。
+
+来源：Google https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ / 阿里云百炼 https://help.aliyun.com/zh/model-studio/newly-released-models / 量子位 https://www.qbitai.com/2026/11/510821.html / 量子位 https://www.qbitai.com/2026/11/510916.html / arXiv https://arxiv.org/abs/2611.23045
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

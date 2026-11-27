@@ -38,3 +38,14 @@ _juejin_check.py
 _login_probe.py
 _upload_a.py
 _upload_b.py
+
+# 版面预览（临时产物）
+out/preview/
+specs/_preview.json
+
+# 本机一次性排查脚本（诊断用）
+_acct_health.py
+_check_deleted.py
+
+# 发布过程调试截图
+out/**/preview_publish.png

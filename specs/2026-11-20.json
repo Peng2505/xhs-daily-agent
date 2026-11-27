@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-20",
+  "title": "11月19日AI速览：5件事",
+  "hook": "上市 / 融资 / 图像 / Agent，90秒看完",
+  "handle": "",
+  "bullets": [
+    "Anthropic登陆纳斯达克（ANT）：定价83美元/股，发行9.8亿股、募资约813亿美元（11/19）",
+    "DeepSeek二轮千亿融资落定：募资约1000–1055亿元、投后估值6155亿元，腾讯与宁德时代各9.57%并列第一（11/19）",
+    "快手可灵Kling Image 4.0：原生8K、单次最多10张，图内可写2000字、7语种70+商用字体（11/18）",
+    "Snap上线Easy Lens CLI：把一句话交给Claude Code/Cursor就能生成并发布AR滤镜（11/18）",
+    "微软Ignite把Copilot改成常驻智能体Autopilot：自带Entra身份、主动盯Teams和邮箱（11/18）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "AI工具", "科技"],
+  "body_extra": "一句话：模型发布歇了口气，钱在加速——Anthropic募资813亿美元、DeepSeek账上千亿人民币，另一边图像和Agent抢着替你把活干完。",
+  "sources": [
+    {"name": "Anthropic", "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"},
+    {"name": "新浪财经", "url": "https://cj.sina.cn/articles/view/6192937794/17120bb4202002wnuq"},
+    {"name": "TechNode", "url": "https://technode.com/2026/11/18/kuaishou-launches-kling-image-4-0-with-native-8k-generation/"},
+    {"name": "TechCrunch", "url": "https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/"},
+    {"name": "SiliconANGLE", "url": "https://siliconangle.com/2026/11/18/at-ignite-2026-microsoft-reinvents-copilot-as-the-autonomous-engine-of-enterprise-work/"}
+  ]
+}
