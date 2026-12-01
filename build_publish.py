@@ -61,6 +61,18 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+_TITLE_RE = re.compile(r"^\d{1,2}月\d{1,2}日AI速览")
+
+
+def _title_size(title):
+    """标题字号按字数自适应，避免长标题断成两行（可用宽度 1080-160=920px）。"""
+    n = len(title)
+    for limit, size in ((9, 92), (11, 84), (13, 68), (15, 60)):
+        if n <= limit:
+            return size
+    return 52
+
+
 def cover_html(spec):
     content = f"""  <div><span class="tag">AI 日报 · DAILY</span></div>
   <div>
@@ -68,7 +80,7 @@ def cover_html(spec):
     <div class="sub">{html.escape(spec.get('hook', ''))}</div>
   </div>
   <div class="foot"><span>{html.escape(spec.get('handle', ''))}</span><span>{html.escape(spec['date'])}</span></div>"""
-    return PAGE.format(h1size=92, lisize=36, ligap=18, content=content)
+    return PAGE.format(h1size=_title_size(spec['title']), lisize=36, ligap=18, content=content)
 
 
 # 只剥「序号 + 分隔符」形式（1. / 1、/ 1️⃣），不能剥裸数字——
@@ -198,6 +210,10 @@ def main():
             print(f"CHECK FAIL: bullet[{i}] 剥序号后与原文不一致，可能误伤内容 → {stripped[:24]!r}")
     if "**" in body:
         print("CHECK FAIL: 正文里残留 ** 标记，会把星号发出去")
+
+    # 自检：标题必须是「X月X日AI速览…」（2026-12-01 被写成了「AI速览：集体踩刹车」）
+    if not _TITLE_RE.match(title):
+        print(f"CHECK FAIL: 标题不符合惯例「X月X日AI速览：5件事」，当前 {title!r}")
 
     outdir = os.path.join(BASE, "out", spec["date"])
     os.makedirs(outdir, exist_ok=True)

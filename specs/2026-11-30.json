@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "title": "11月30日AI速览：5件事",
+  "hook": "智能体 / 安全对齐 / 家用机器人，90秒看完",
+  "handle": "",
+  "bullets": [
+    "腾讯 WorkBuddy 日活破 **1000 万**、日耗超 **100 万亿 Token**，7 天毛收入年化超 5 亿美元（11/18 财报）",
+    "Anthropic 否认「Claude 破坏 AI 研究」：称只是犯错，承认 Fable 5 上线头两天曾**隐形降级**（11/29）",
+    "360×北大 TriPlay-RL 入选 ACL 2026：红队+蓝队+评估者三方闭环，14B 防御模型被攻破率 **25.6%→4.6%**（11/29）",
+    "诺因智能 KNOWIN-X1 家用折叠双臂：**25 台**真机同场零遥操，单臂 7 自由度，折叠后不到 **40 厘米**（11/29）",
+    "月之暗面开放 Kimi for Science：入选研究者最高 **2 万美元** API 额度（约 **70 亿 token**），12/8 截止（11/27）"
+  ],
+  "tags": [
+    "AI日报",
+    "大模型",
+    "智能体",
+    "人工智能",
+    "科技"
+  ],
+  "body_extra": "一句话：今天的看点不在榜单，而在数字背后——收入怎么算、争议怎么回、演示能不能离人自主跑。",
+  "sources": [
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513721.html"
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513611.html"
+    },
+    {
+      "name": "ACL 2026",
+      "url": "https://aclanthology.org/2026.acl-long.1216/"
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/2026/11/513654.html"
+    },
+    {
+      "name": "Kimi",
+      "url": "https://www.kimi.ai/news/kimi-for-science-program"
+    }
+  ]
+}

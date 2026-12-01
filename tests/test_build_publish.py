@@ -79,6 +79,22 @@ class TestHighlight(unittest.TestCase):
         self.assertEqual(bp.highlight_stats("没有高亮"), (0, 0))
 
 
+class TestTitle(unittest.TestCase):
+    """2026-12-01：标题被写成「AI速览：集体踩刹车」，封面和笔记标题一起错。"""
+
+    def test_accepts_conventional_title(self):
+        for t in ["12月1日AI速览：5件事", "9月14日AI速览：5件事", "11月27日AI速览：4件事"]:
+            self.assertTrue(bp._TITLE_RE.match(t), t)
+
+    def test_rejects_free_form_title(self):
+        for t in ["AI速览：集体踩刹车", "今日AI要闻", "12月1日速览"]:
+            self.assertFalse(bp._TITLE_RE.match(t), t)
+
+    def test_size_shrinks_with_length(self):
+        self.assertGreater(bp._title_size("短标题"), bp._title_size("12月1日AI速览：5件事"))
+        self.assertGreaterEqual(bp._title_size("12月1日AI速览：5件事"), 52)
+
+
 class TestBody(unittest.TestCase):
     def _spec(self, bullets):
         return {

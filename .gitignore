@@ -49,3 +49,10 @@ _check_deleted.py
 
 # 发布过程调试截图
 out/**/preview_publish.png
+
+# 删除流程的临时探测脚本
+_del_step*.py
+_probe_delete.py
+
+# 单次运行的临时脚本
+_run_*.py
