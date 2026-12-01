@@ -15,9 +15,39 @@ DATE = sys.argv[1] if len(sys.argv) > 1 else "2026-10-04"
 OUT = os.path.join(r"D:\Hermes Project\xhs-daily\out", DATE)
 
 
+def fit_cover_title(c):
+    """封面标题若换行，自动降字号直到单行（2026-12-01：「事」单独掉到第二行）。"""
+    lines = 0
+    for _ in range(6):
+        lines = c.js(r"""
+        (() => {
+          const h = document.querySelector('h1');
+          if (!h) return 0;
+          const cs = getComputedStyle(h);
+          const fs = parseFloat(cs.fontSize);
+          const lh = parseFloat(cs.lineHeight) || fs * 1.22;
+          return Math.round(h.getBoundingClientRect().height / lh);
+        })()
+        """) or 0
+        if lines <= 1:
+            return lines
+        c.js(r"""
+        (() => {
+          const h = document.querySelector('h1');
+          const fs = parseFloat(getComputedStyle(h).fontSize);
+          h.style.fontSize = Math.max(40, fs * 0.9) + 'px';
+          return h.style.fontSize;
+        })()
+        """)
+    return lines
+
+
 def shot(c, name):
     url = "file:///D:/Hermes%20Project/xhs-daily/out/{}/{}.html".format(DATE, name)
     c.navigate(url, wait=2.5)
+    if name == "cover":
+        lines = fit_cover_title(c)
+        print("  cover h1 lines:", lines, "(1 = 单行正常)")
     path = os.path.join(OUT, name + ".png")
     for attempt in range(3):
         try:
