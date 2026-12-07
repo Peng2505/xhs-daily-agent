@@ -38,7 +38,7 @@ def js_find_and_tag(c, title):
 
 def click_marked(c, attr_value):
     doc = c.send("DOM.getDocument", depth=-1)
-    sel = '[%s="%s"]' % attr_value
+    sel = '[%s="1"]' % attr_value
     q = c.send("DOM.querySelector", nodeId=doc["root"]["nodeId"], selector=sel)
     nid = q.get("nodeId")
     if not nid:
@@ -79,7 +79,9 @@ def main():
        ? (document.body.innerText.match(/确定要删除《[^》]*》/) || [''])[0] : '')()
 """, timeout=20)
     print("dialog:", dlg, file=sys.stderr)
-    if "《%s》" % title not in (dlg or ""):
+    # 弹窗里的小红书会截断长标题（实测「12月7日AI速览：5件事」显示成「12月7日AI速览：」），
+    # 所以用前 8 个字符做前缀校验，够唯一区分日期，又不会被截断坑到。
+    if not dlg or title[:8] not in dlg:
         # 不是这一篇 → 取消，绝不硬点
         c.js("""
 (() => {

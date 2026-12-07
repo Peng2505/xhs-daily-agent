@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "title": "12月4日AI速览：5件事",
+  "hook": "国产旗舰 / 端侧金牌 / Dots 全量 / AI 硬件 / 后量子",
+  "handle": "",
+  "bullets": [
+    "MiniMax 发布 M4：**2.74 万亿**总参数、**100 万 token** 上下文的原生多模态旗舰，标为开源权重，权重稍后放出（12/3）",
+    "OpenBMB 开源 MiniCPM5-15B-A2.5B：15B 总参数只激活 2.5B，手机端跑 **52 token/秒**，CMO 正式赛拿 **123/126 金牌**（12/3）",
+    "OpenAI 把 Dots 推向 Plus：全球 **Plus/Pro/企业版** 全量可用，Enterprise 默认开启，企业版免费用到 **1 月 13 日**（12/2）",
+    "Meta Muse Charm 开卖：**299 美元**的钥匙扣 AI，自带 Verizon 5G 与双摄、24 小时续航，**无需手机**也能用（12/3）",
+    "八家巨头联署 PQC 声明：Amazon、Anthropic、Apple、Google 等 **8 家公司**支持 CISA 指南，呼吁尽快迁移 **后量子密码**（12/2）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "AI工具", "科技"],
+  "body_extra": "",
+  "sources": [
+    {"name": "MiniMax", "url": "https://platform.minimax.io/docs/release-notes/models"},
+    {"name": "OpenBMB (Hugging Face)", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"},
+    {"name": "OpenAI", "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"},
+    {"name": "MacRumors", "url": "https://www.macrumors.com/2026/12/01/meta-launches-muse-charm/"},
+    {"name": "OpenAI (PQC)", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"}
+  ]
+}

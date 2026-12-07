@@ -31,6 +31,7 @@ import json
 import os
 import re
 import sys
+from difflib import SequenceMatcher
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -126,6 +127,40 @@ def bullet_plain(text):
     return _HL.sub(r"\1", text)
 
 
+# ── 跨天去重 ────────────────────────────────────────────────────────────
+# 2026-12-07 事故：第 1 条与 12-05 的第 1 条是同一条新闻（Qwen4-35B-A3B），
+# 数字还写得不一样（3B vs 3.8B），只能删了重发。
+MAX_SIM = 0.72
+
+
+def check_history(spec, lookback=3):
+    """与前 N 天的 spec 比对每条要点，返回 [(i, date, j, ratio, head), ...]。"""
+    import glob
+
+    cur = spec.get("date", "")
+    cands = []
+    for f in glob.glob(os.path.join(BASE, "specs", "*.json")):
+        name = os.path.basename(f)[:-5]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", name) or name >= cur:
+            continue
+        cands.append((name, f))
+    problems = []
+    for name, f in sorted(cands)[-lookback:]:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                old = json.load(fh)
+        except Exception:
+            continue
+        for i, b in enumerate(spec.get("bullets") or [], 1):
+            a = bullet_plain(_strip_lead(b))
+            for j, ob in enumerate(old.get("bullets") or [], 1):
+                o = bullet_plain(_strip_lead(ob))
+                r = SequenceMatcher(None, a, o).ratio()
+                if r >= MAX_SIM:
+                    problems.append((i, name, j, round(r, 2), a[:20]))
+    return problems
+
+
 def points_html(spec):
     items = "".join(
         f'<li><b>{i}</b><span>{bullet_html(_strip_lead(b))}</span></li>'
@@ -214,6 +249,10 @@ def main():
     # 自检：标题必须是「X月X日AI速览…」（2026-12-01 被写成了「AI速览：集体踩刹车」）
     if not _TITLE_RE.match(title):
         print(f"CHECK FAIL: 标题不符合惯例「X月X日AI速览：5件事」，当前 {title!r}")
+
+    # 自检：与前 3 天的 spec 比对，防止同一条新闻连着几天发（2026-12-07 与 12-05 撞车）
+    for i, d, j, r, head in check_history(spec):
+        print(f"CHECK FAIL: bullet[{i}] 与 {d} 的第 {j} 条高度重复（相似度 {r}）→ {head}…")
 
     outdir = os.path.join(BASE, "out", spec["date"])
     os.makedirs(outdir, exist_ok=True)

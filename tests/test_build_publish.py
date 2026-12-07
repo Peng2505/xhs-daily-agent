@@ -95,6 +95,28 @@ class TestTitle(unittest.TestCase):
         self.assertGreaterEqual(bp._title_size("12月1日AI速览：5件事"), 52)
 
 
+class TestHistoryDedup(unittest.TestCase):
+    """2026-12-07：第 1 条与 12-05 撞车（同一条 Qwen4 新闻，激活参数还写得不一样）。"""
+
+    def test_real_duplicate_pair_is_caught(self):
+        from difflib import SequenceMatcher
+        a = "阿里开源 Qwen4-35B-A3B：35B 总参数只激活 3B，原生 100 万 token 上下文，单卡可部署的多模态 MoE（12/4）"
+        b = "阿里开源 Qwen4-35B-A3B：总参 35B 只激活 3.8B，原生 100 万 token 上下文，可看图看视频（12/4）"
+        self.assertGreaterEqual(SequenceMatcher(None, a, b).ratio(), bp.MAX_SIM)
+
+    def test_distinct_news_not_flagged(self):
+        from difflib import SequenceMatcher
+        a = "阿里开源 Qwen4-35B-A3B：35B 总参数只激活 3B，原生 100 万 token 上下文（12/4）"
+        c = "OpenAI 在 GitHub 一次放出 6 篇数学论文，宣称用未公开内部模型证伪四维光滑庞加莱猜想"
+        self.assertLess(SequenceMatcher(None, a, c).ratio(), bp.MAX_SIM)
+
+    def test_history_skips_future_and_preview_files(self):
+        """只比当前日期之前、且文件名是 YYYY-MM-DD 的 spec。"""
+        spec = {"date": "2026-12-07", "bullets": ["随便一条"]}
+        for i, d, j, r, head in bp.check_history(spec):
+            self.assertLess(d, "2026-12-07", f"不该比对未来的 spec: {d}")
+
+
 class TestBody(unittest.TestCase):
     def _spec(self, bullets):
         return {

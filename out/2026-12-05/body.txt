@@ -1,0 +1,15 @@
+标题（13字）: 12月5日AI速览：5件事
+
+阿里开源 Qwen4-35B-A3B：35B 总参数只激活 3B，原生 100 万 token 上下文，单卡可部署的多模态 MoE（12/4）
+
+阿里向全球科学家开放「百慕大」科研模型：运筹优化公开题集 105 道题刷新最优解，数量超海外头部模型方案 5 倍以上（12/4）
+
+DeepSeek 首次公开风险管理政策：模型风险分 L1–L3 三级，触及红线的高风险模型可不予开源，另设 AI 伦理委员会（12/3）
+
+智谱 GLM-5.4 上线国家超算互联网：首款 Loop Transformer 架构旗舰，智能水平 2–3T 级，单月 27 元可调全量热门模型（12/3）
+
+具身智能公司穹彻智能完成数亿元 Pre-A+ 轮，红杉中国领投，一年内连融三轮，具身大脑已拿下单场景百套订单（12/5）
+
+来源：Hugging Face (Qwen) https://huggingface.co/Qwen/Qwen4-35B-A3B / 联合早报 https://www.zaobao.com.sg/news/china/story20261204-10104306 / 36氪 https://m.36kr.com/p/4097103784330247 / 网易科技 https://www.163.com/tech/article/LD8BSI7R00099BK0.html / 穹彻智能 https://www.noematrix.ai/news/noematrix_pre-a+
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

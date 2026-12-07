@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "title": "12月3日AI速览：5件事",
+  "hook": "数学悬案 / 开源权重 / 实时语音 / 国产旗舰 / 智能体",
+  "handle": "",
+  "bullets": [
+    "Anthropic 公开署名「Claude」的论文：构造出 ℓ² 上唯一闭不变子空间仅为 {0} 与全空间的算子，给 **近百年悬案** 否定答案，附 **Lean 4 形式化**（12/2）",
+    "亚马逊开源权重模型 Ergo 上线，主攻 Agentic 编码与专业工作，在 Bedrock 上跑 Trainium3 达 **400+ token/秒**，同场发推理芯片 **Trainium3SR**（12/1）",
+    "谷歌发布 Gemini 4 Live 与 Live Translate：128K 上下文实时多模态对话，**70+ 语种** 语音互译，输出上限 **64K token**（12/2）",
+    "阶跃星辰 Step 5 正式开放：Artificial Analysis 智能指数 **40 分**（预览版 29），单任务输出 token 少 **53%**、API 成本降 36%（12/1）",
+    "Ai2 开源深度研究智能体 DR Tulu 2：**40 亿参数**、零蒸馏，在 **10 项基准的 9 项** 拿下开源 SOTA，训练环境可离线自建（12/1）"
+  ],
+  "tags": ["AI日报", "大模型", "人工智能", "AI工具", "科技"],
+  "body_extra": "",
+  "sources": [
+    {"name": "Anthropic (GitHub)", "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces"},
+    {"name": "Reuters", "url": "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/"},
+    {"name": "Google DeepMind", "url": "https://deepmind.google/models/model-cards/gemini-4-audio/"},
+    {"name": "StepFun", "url": "https://www.stepfun.com/step-5"},
+    {"name": "Ai2 / Hugging Face", "url": "https://huggingface.co/blog/allenai/dr-tulu2"}
+  ]
+}

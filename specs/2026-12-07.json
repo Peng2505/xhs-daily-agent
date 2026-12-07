@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "title": "12月7日AI速览：5件事",
+  "hook": "开源旗舰 / 语言流模型 / 医疗 / 裸机汇编 / 加密安全",
+  "handle": "",
+  "bullets": [
+    "OpenAI 在 GitHub 一次放出 **6 篇**数学论文，宣称用未公开内部模型**证伪四维光滑庞加莱猜想**，头篇 177 页并附 Lean 形式化证明（12/5）",
+    "FLUX 团队开源首个语言流模型 FLUNG 8B：一次并行草拟 **128 个 token**、每步最多 **6.5 个**，仅限非商用（12/4）",
+    "谷歌开源医疗模型 MedGemma 2：26B MoE 只激活 **4B**，另有 E4B 端侧版，原生调工具、可**离线**跑（12/3）",
+    "开发者用纯汇编写 llm.asm：绕开 Linux 与 CUDA，**528KB** 引导让 RTX 3090 裸机跑 35B MoE，自测 **194–226 tok/s**（12/6）",
+    "OpenAI 与 Anthropic 联合声明：测未发布模型时发现互联网加密的**数学层弱点**，支持加速**后量子迁移**（12/5）"
+  ],
+  "tags": [
+    "AI日报",
+    "大模型",
+    "人工智能",
+    "AI工具",
+    "科技"
+  ],
+  "body_extra": "",
+  "sources": [
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/2026/12/515507.html"
+    },
+    {
+      "name": "Hugging Face (black-forest-labs)",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b"
+    },
+    {
+      "name": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+    },
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/articles/2026-12-06-9"
+    },
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    }
+  ]
+}

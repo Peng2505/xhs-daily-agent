@@ -1,0 +1,15 @@
+标题（13字）: 12月6日AI速览：5件事
+
+面壁智能开源端侧模型 MiniCPM5-15B-A2.5B：15B 只激活 2.5B，CMO 拿下 123/126 分、IMO 超金牌线（12/5）
+
+微软亚研院开源 Agent 框架 FreeHand：只留一个 bash、提示词砍到 200 词，均分高出官方 Harness 5.1%（12/6）
+
+DeepSeek V4.1-Flash 套上循环 Transformer：18 层连跑 8 轮，全局 KV 降到 1/36.8，4 卡装 38 个 128K 请求（12/5）
+
+Anthropic 公开历代 Claude 预训练 loss 曲线：多数模型算力不足 10²⁶ FLOPs，两款未公开模型更强（12/5）
+
+手搓 8 年、60 万行代码的 EwokOS：开源英伟达/高通/博通 GPU 驱动与 CUDA 兼容层，Jetson 上快过 TensorRT（12/5）
+
+来源：Hugging Face (openbmb) https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B / GitHub (microsoft/FreeHand) https://github.com/microsoft/FreeHand / 量子位 https://www.qbitai.com/2026/12/515552.html / 量子位 https://www.qbitai.com/2026/12/515539.html / GitHub (MisaZhu/ewokos) https://github.com/MisaZhu/ewokos
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#

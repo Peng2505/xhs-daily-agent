@@ -1,0 +1,15 @@
+标题（13字）: 12月2日AI速览：5件事
+
+亚马逊开源 Amazon Ergo：1.1 万亿参数 MoE、每 token 只激活 550 亿，开放权重可商用部署（12/1）
+
+阶跃发布 Step 5：智能指数 29→40，单任务输出 Token 少 53%、API 成本降 36%（12/1）
+
+英伟达联手 SpaceX：把含 72 张 Rubin 的机架改造成太空数据中心，2027 年上天（12/1）
+
+DeepSeek 开源昇腾生产级推理代码：98K 输入首字时延 277ms，每卡每小时收入 118 元（12/1）
+
+QuestMobile：AI 办公月活 1.93 亿，三个月涨 84.4%，千问办公 4670 万居首（12/1）
+
+来源：Amazon https://www.aboutamazon.com/amazon-ergo / StepFun https://www.stepfun.com/step-5 / NVIDIA Newsroom https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex / 昇腾开发者社区 https://hwcomputing.csdn.net/6b0fb248e5f4ca4eff959110.html / QuestMobile https://www.questmobile.com.cn/research/report/2127325080446926850/
+
+#AI日报# #大模型# #人工智能# #AI工具# #科技#
