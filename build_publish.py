@@ -64,16 +64,48 @@ PAGE = """<!DOCTYPE html>
 """
 
 
-_TITLE_RE = re.compile(r"^\d{1,2}月\d{1,2}日AI速览")
+_TITLE_OLD = re.compile(r"^\d{1,2}月\d{1,2}日AI速览")
+_TITLE_NEW = re.compile(r"^.+｜\d{1,2}/\d{1,2} AI速览$")
+_TITLE_RE = re.compile(r"^(?:\d{1,2}月\d{1,2}日AI速览.*|.+｜\d{1,2}/\d{1,2} AI速览)$")
+
+# 标题党用词一律拦掉（2026-12-08 起标题带钩子，但不能变成营销号）
+BANNED_TITLE_WORDS = ("震惊", "炸了", "必看", "封神", "崩了", "逆天", "爆了", "惊呆", "吓人", "泪目")
+MAX_PREFIX = 10          # 钩子最多 10 字，保证「钩子｜M/D AI速览」≤20 字
+
+
+def compose_title(spec):
+    """标题 = {钩子}｜{M/D} AI速览；没有 title_prefix 时回退到 spec['title']。"""
+    prefix = (spec.get("title_prefix") or "").strip()
+    if not prefix:
+        return (spec.get("title") or "").strip(), ""
+    stamp = ""
+    try:
+        d = _dt.date.fromisoformat(spec.get("date", ""))
+        stamp = f"{d.month}/{d.day}"
+    except Exception:
+        pass
+    return (f"{prefix}｜{stamp} AI速览" if stamp else prefix), prefix
+
+
+def _visual_width(text):
+    """粗略估算渲染宽度：中文 1.0，英文/数字 0.55，标点 0.5。"""
+    w = 0.0
+    for ch in text:
+        if "\u4e00" <= ch <= "\u9fff":
+            w += 1.0
+        elif ch in "｜|：:，,。.、（）()":
+            w += 0.5
+        else:
+            w += 0.55
+    return w
 
 
 def _title_size(title):
-    """标题字号按字数自适应，避免长标题断成两行（可用宽度 1080-160=920px）。"""
-    n = len(title)
-    for limit, size in ((9, 92), (11, 84), (13, 68), (15, 60)):
-        if n <= limit:
-            return size
-    return 52
+    """标题字号按**视觉宽度**自适应（可用宽度 ~900px），避免断成两行或缩得太小。"""
+    w = _visual_width(title) + len(title) * 0.08    # 给 letter-spacing 留余量
+    if w <= 0:
+        return 92
+    return max(44, min(92, int(900 / w)))
 
 
 def cover_html(spec):
@@ -102,6 +134,10 @@ def _strip_lead(text):
 _HL = re.compile(r"\*\*(.+?)\*\*")
 MAX_HL_PER_BULLET = 2
 MAX_HL_CHARS = 14
+
+# 正文序号：要点用 emoji 数字、来源用圈号，两种形式要能一眼分开（2026-12-08 起）
+_BODY_NUM = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣"]
+_BODY_SRC = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"]
 
 
 def highlight_stats(text):
@@ -219,11 +255,13 @@ def points_html(spec):
 
 
 def source_line(spec):
-    """Render {'sources': [{'name','url'}]} into one '来源：…' line.
+    """Render {'sources': [{'name','url'}]} into a numbered 来源 block.
 
     Entries without a url are dropped with a warning — a source name alone
     can't be re-verified later, which is exactly how the 2026-09-14 run lost
     its links. Returns '' when nothing usable is present.
+
+    每条来源单独一行、带圈号（①），与正文的 emoji 序号（1️⃣）区分开。
     """
     parts = []
     for i, s in enumerate(spec.get("sources") or []):
@@ -238,12 +276,19 @@ def source_line(spec):
         if not url.startswith("http"):
             print(f"WARN: sources[{i}] url 不是 http(s)，已丢弃: {url}")
             continue
-        parts.append(f"{name} {url}".strip())
-    return "来源：" + " / ".join(parts) if parts else ""
+        n = len(parts)
+        mark = _BODY_SRC[n] if n < len(_BODY_SRC) else f"{n + 1}."
+        parts.append(f"{mark} {name} {url}".strip())
+    return "来源：\n" + "\n".join(parts) if parts else ""
 
 
 def build_body(spec):
-    bullets = "\n\n".join(bullet_plain(b) for b in spec["bullets"])
+    # 正文序号：要点用 emoji 数字，来源用圈号，两种形式一眼能分开（2026-12-08 起）
+    lines = []
+    for i, b in enumerate(spec["bullets"]):
+        mark = _BODY_NUM[i] if i < len(_BODY_NUM) else f"{i + 1}."
+        lines.append(f"{mark} {bullet_plain(b)}")
+    bullets = "\n\n".join(lines)
     tags = " ".join("#" + t.strip("#") + "#" for t in spec.get("tags", []))
     tail = spec.get("body_extra", "").strip()
     body = f"{bullets}"
@@ -262,10 +307,18 @@ def main():
     with open(sys.argv[1], encoding="utf-8") as fh:
         spec = json.load(fh)
 
-    title = spec["title"].strip()
+    title, prefix = compose_title(spec)
+    if not title:
+        print("CHECK FAIL: spec 里既没有 title_prefix 也没有 title")
     if len(title) > 20:
         print(f"WARN: 标题 {len(title)} 字，超过小红书 20 字上限，已截断")
         title = title[:20]
+    if prefix:
+        if len(prefix) > MAX_PREFIX:
+            print(f"CHECK FAIL: title_prefix「{prefix}」{len(prefix)} 字，超过 {MAX_PREFIX} 字上限（钩子+日期要 ≤20）")
+        for w in BANNED_TITLE_WORDS:
+            if w in prefix:
+                print(f"CHECK FAIL: title_prefix 含标题党用词「{w}」，换一种说法")
 
     body = build_body(spec)
     if len(body) > 1000:

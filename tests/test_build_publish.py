@@ -140,6 +140,34 @@ class TestHistoryDedup(unittest.TestCase):
             self.assertLess(d, "2026-12-07", f"不该比对未来的 spec: {d}")
 
 
+class TestTitleCompose(unittest.TestCase):
+    """2026-12-08 起：标题 = {钩子}｜{M/D} AI速览。"""
+
+    def test_compose_from_prefix(self):
+        t, p = bp.compose_title({"date": "2026-12-08", "title_prefix": "AI开始攻纯数学"})
+        self.assertEqual(t, "AI开始攻纯数学｜12/8 AI速览")
+        self.assertEqual(p, "AI开始攻纯数学")
+
+    def test_fallback_without_prefix(self):
+        t, p = bp.compose_title({"date": "2026-12-08", "title": "12月8日AI速览：5件事"})
+        self.assertEqual(t, "12月8日AI速览：5件事")
+        self.assertEqual(p, "")
+
+    def test_composed_title_matches_regex(self):
+        t, _ = bp.compose_title({"date": "2026-12-08", "title_prefix": "巨头集体踩刹车"})
+        self.assertTrue(bp._TITLE_RE.match(t), t)
+
+    def test_prefix_cap(self):
+        self.assertEqual(bp.MAX_PREFIX, 10)
+
+    def test_visual_width_lowercase_narrower(self):
+        self.assertLess(bp._visual_width("AI"), bp._visual_width("中文"))
+
+    def test_title_size_shrinks_but_not_too_small(self):
+        self.assertGreater(bp._title_size("短标题"), bp._title_size("AI开始攻纯数学｜12/8 AI速览"))
+        self.assertGreaterEqual(bp._title_size("很长" * 8), 44)
+
+
 class TestBody(unittest.TestCase):
     def _spec(self, bullets):
         return {

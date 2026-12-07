@@ -56,3 +56,7 @@ _probe_delete.py
 
 # 单次运行的临时脚本
 _run_*.py
+
+# 标题/版面预览用的一次性产物
+out/preview*/
+specs/_preview*.json
