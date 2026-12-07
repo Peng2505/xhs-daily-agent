@@ -95,6 +95,29 @@ class TestTitle(unittest.TestCase):
         self.assertGreaterEqual(bp._title_size("12月1日AI速览：5件事"), 52)
 
 
+class TestFreshness(unittest.TestCase):
+    """2026-12-08 起：优先只用 1 天内的事件，凑不齐才逐天放宽。"""
+
+    def test_age_basic(self):
+        self.assertEqual(bp.bullet_age("某新闻（12/7）", "2026-12-08"), 1)
+        self.assertEqual(bp.bullet_age("某新闻（12/6）", "2026-12-08"), 2)
+        self.assertEqual(bp.bullet_age("某新闻（12/8）", "2026-12-08"), 0)
+
+    def test_age_accepts_ascii_parens(self):
+        self.assertEqual(bp.bullet_age("某新闻 (12/7)", "2026-12-08"), 1)
+
+    def test_age_cross_year(self):
+        """12/31 的事件在 1/1 发布 → 1 天前。"""
+        self.assertEqual(bp.bullet_age("某新闻（12/31）", "2027-01-01"), 1)
+
+    def test_no_mark_returns_none(self):
+        self.assertIsNone(bp.bullet_age("没有日期标记的新闻", "2026-12-08"))
+
+    def test_thresholds_sane(self):
+        self.assertEqual(bp.FRESH_MAX_PREFERRED, 1)
+        self.assertGreater(bp.FRESH_MAX_HARD, bp.FRESH_MAX_PREFERRED)
+
+
 class TestHistoryDedup(unittest.TestCase):
     """2026-12-07：第 1 条与 12-05 撞车（同一条 Qwen4 新闻，激活参数还写得不一样）。"""
 

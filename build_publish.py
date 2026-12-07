@@ -33,6 +33,8 @@ import re
 import sys
 from difflib import SequenceMatcher
 
+import datetime as _dt
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 PAGE = """<!DOCTYPE html>
@@ -125,6 +127,50 @@ def bullet_html(text):
 def bullet_plain(text):
     """Same bullet with highlight markers stripped, for the note body."""
     return _HL.sub(r"\1", text)
+
+
+# ── 时效检查 ────────────────────────────────────────────────────────────
+# 2026-12-08 起：优先只用「1 天内」的事件（发布日 −1）；凑不齐才放宽到 2 天，
+# 再不够才逐天往后（3 天、4 天…）。脚本按 bullet 末尾的「（M/D）」算天数。
+FRESH_MAX_HARD = 3          # 超过这个天数直接 CHECK FAIL（明显超纲）
+FRESH_MAX_PREFERRED = 1     # 理想上限：1 天
+_DATE_MARK = re.compile(r"[（(](\d{1,2})/(\d{1,2})[）)]\s*$")
+
+
+def bullet_age(bullet, publish_date):
+    """该条要点的事件日期距发布日几天；解析不到日期返回 None。"""
+    m = _DATE_MARK.search(bullet.strip())
+    if not m:
+        return None
+    try:
+        mm, dd = int(m.group(1)), int(m.group(2))
+        pub = _dt.date.fromisoformat(publish_date)
+        d = _dt.date(pub.year, mm, dd)
+        if d > pub:                     # 事件写成了"未来" → 按去年算（跨年场景）
+            d = _dt.date(pub.year - 1, mm, dd)
+        return (pub - d).days
+    except Exception:
+        return None
+
+
+def check_freshness(spec):
+    """返回 [(index, age)]，并就地打印时效诊断。"""
+    pub = spec.get("date", "")
+    rows = []
+    for i, b in enumerate(spec.get("bullets") or [], 1):
+        rows.append((i, bullet_age(b, pub)))
+    known = [(i, a) for i, a in rows if a is not None]
+    if known:
+        print("freshness: " + ", ".join(f"b{i}={a}d" for i, a in known))
+    for i, a in known:
+        if a > FRESH_MAX_HARD:
+            print(f"CHECK FAIL: bullet[{i}] 是 {a} 天前的事件，超出时效上限（最多放宽到 {FRESH_MAX_HARD} 天）")
+        elif a > FRESH_MAX_PREFERRED:
+            print(f"WARN: bullet[{i}] 是 {a} 天前的事件 —— 只有在 {a-1} 天内凑不齐时才允许放宽")
+    missing = [i for i, a in rows if a is None]
+    if missing:
+        print(f"WARN: bullet{missing} 末尾没有「（M/D）」日期标记，无法校验时效")
+    return known
 
 
 # ── 跨天去重 ────────────────────────────────────────────────────────────
@@ -253,6 +299,9 @@ def main():
     # 自检：与前 3 天的 spec 比对，防止同一条新闻连着几天发（2026-12-07 与 12-05 撞车）
     for i, d, j, r, head in check_history(spec):
         print(f"CHECK FAIL: bullet[{i}] 与 {d} 的第 {j} 条高度重复（相似度 {r}）→ {head}…")
+
+    # 自检：时效（优先 1 天内，凑不齐才逐天放宽；超过 3 天直接报错）
+    check_freshness(spec)
 
     outdir = os.path.join(BASE, "out", spec["date"])
     os.makedirs(outdir, exist_ok=True)
